@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas com Pomodoro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container, .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+        .hidden {
+            display: none;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background: #ff4500;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #e03e00;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #ddd;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Usuário">
+        <input type="password" id="password" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+    </div>
+    
+    <div class="container hidden" id="appContainer">
+        <h2>Lista de Tarefas com Pomodoro</h2>
+        <input type="text" id="taskInput" placeholder="Adicionar tarefa">
+        <button onclick="addTask()">Adicionar</button>
+        <ul id="taskList"></ul>
+        <h3>Temporizador Pomodoro</h3>
+        <p id="timer">25:00</p>
+        <button onclick="startPomodoro()">Iniciar</button>
+    </div>
+    
+    <script>
+        function login() {
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value.trim();
+            if (username !== "" && password !== "") {
+                document.getElementById("loginContainer").classList.add("hidden");
+                document.getElementById("appContainer").classList.remove("hidden");
+            } else {
+                alert("Preencha todos os campos!");
+            }
+        }
+
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let taskText = input.value.trim();
+            if (taskText !== "") {
+                let li = document.createElement("li");
+                li.textContent = taskText;
+                document.getElementById("taskList").appendChild(li);
+                input.value = "";
+            }
+        }
+        
+        let time = 25 * 60;
+        let timerRunning = false;
+        let interval;
+
+        function startPomodoro() {
+            if (!timerRunning) {
+                timerRunning = true;
+                interval = setInterval(() => {
+                    let minutes = Math.floor(time / 60);
+                    let seconds = time % 60;
+                    document.getElementById("timer").textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                    if (time === 0) {
+                        clearInterval(interval);
+                        timerRunning = false;
+                    }
+                    time--;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
